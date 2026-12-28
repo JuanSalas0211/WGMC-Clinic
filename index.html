@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#319FCA" />
+    <link rel="icon" href="images/WGMC%20Health%20Partnership%20Logo_Only%20Icon.jpg" />
     <title>Will-Grundy Medical Clinic (WGMC)</title>
     <meta name="description" content="Free, dignified healthcare for Will & Grundy Counties. Learn how to get care at WGMC, view locations & hours, and contact us for help." />
 
@@ -44,8 +45,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- React + Babel (for JSX in this static prototype) -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
       /* Section waves (simple SVG background) */
@@ -216,9 +217,6 @@
           hoursClinic: 'Monday–Thursday: 9:00 a.m. – 5:00 p.m.\nSaturday Clinics (Twice Monthly): 9:00 a.m. – 2:00 p.m. (By appointment only)',
           hoursMorris: 'First Friday of every month — by appointment only at Morris Hospital',
           hoursRiverwalk: 'Third or fourth Thursday of every month — by appointment only at Riverwalk Homes, Joliet',
-          galaTitle: '38th Annual Celebration',
-          galaDesc: 'Join us at our annual fundraising gala and help support free healthcare and housing services for our community.',
-          galaCta: 'Support WGMC — Donate Now'
         },
         es: {
           langCode: 'es',
@@ -293,9 +291,6 @@
           hoursClinic: 'Lunes–jueves: 9:00 a. m. – 5:00 p. m.\nClínicas de sábado (dos veces al mes): 9:00 a. m. – 2:00 p. m. (solo con cita)',
           hoursMorris: 'Primer viernes de cada mes — solo con cita en Morris Hospital',
           hoursRiverwalk: 'Tercer o cuarto jueves de cada mes — solo con cita en Riverwalk Homes, Joliet',
-          galaTitle: '38.ª Celebración Anual',
-          galaDesc: 'Únase a nosotros en nuestra gala anual de recaudación de fondos y ayude a apoyar los servicios de atención médica y vivienda gratuitos para nuestra comunidad.',
-          galaCta: 'Apoye a WGMC — Done ahora'
         },
         pl: {
           langCode: 'pl',
@@ -370,9 +365,6 @@
           hoursClinic: 'Poniedziałek–czwartek: 9:00–17:00\nKliniki sobotnie (dwa razy w miesiącu): 9:00–14:00 (tylko po wcześniejszej rejestracji)',
           hoursMorris: 'Pierwszy piątek każdego miesiąca — tylko po wcześniejszej rejestracji w Morris Hospital',
           hoursRiverwalk: 'Trzeci lub czwarty czwartek każdego miesiąca — tylko po wcześniejszej rejestracji w Riverwalk Homes, Joliet',
-          galaTitle: '38. Doroczna Uroczystość',
-          galaDesc: 'Dołącz do nas na dorocznej gali charytatywnej i pomóż wspierać bezpłatną opiekę zdrowotną i usługi mieszkaniowe dla naszej społeczności.',
-          galaCta: 'Wesprzyj WGMC — Przekaż darowiznę'
         },
         ar: {
           langCode: 'ar',
@@ -447,9 +439,6 @@
           hoursClinic: 'الاثنين–الخميس: 9:00 ص – 5:00 م\nعيادات السبت (مرتان شهرياً): 9:00 ص – 2:00 م (بموعد مسبق فقط)',
           hoursMorris: 'أول جمعة من كل شهر — بموعد مسبق فقط في Morris Hospital',
           hoursRiverwalk: 'الخميس الثالث أو الرابع من كل شهر — بموعد مسبق فقط في Riverwalk Homes، Joliet',
-          galaTitle: 'الاحتفال السنوي الثامن والثلاثون',
-          galaDesc: 'انضم إلينا في حفل جمع التبرعات السنوي وساعد في دعم خدمات الرعاية الصحية والسكن المجانية لمجتمعنا.',
-          galaCta: 'ادعم WGMC — تبرع الآن'
         }
       };
 
@@ -601,6 +590,18 @@
           document.addEventListener('keydown', onEsc);
           return () => { document.removeEventListener('click', onDocClick); document.removeEventListener('keydown', onEsc); };
         }, []);
+        useEffect(() => {
+          document.querySelectorAll('header .menu-pop.open').forEach((panel) => {
+            panel.style.position = 'relative';
+            panel.style.left = '';
+            const box = panel.getBoundingClientRect();
+            const mid = (box.left + box.right) / 2;
+            const half = panel.offsetWidth / 2;
+            const max = document.documentElement.clientWidth - 8;
+            const shift = mid + half > max ? max - mid - half : mid - half < 8 ? 8 - mid + half : 0;
+            if (shift) panel.style.left = `${shift}px`;
+          });
+        }, [progOpen, aboutOpen, involvedOpen, donateOpen]);
         const programItems = [
           { label: programTitles.traditional[lang] || programTitles.traditional.en, href: `program-health-care-services.html?lang=${lang}` },
           { label: programTitles.hhh[lang] || programTitles.hhh.en, href: `program-housing-outreach-case-management.html?lang=${lang}` },
@@ -991,7 +992,7 @@
                 />
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wide text-brand-secondary">National Recognition</div>
-                  <h3 className="mt-1 text-lg sm:text-xl font-bold text-brand-primary">2026 Gold Rating — NAFC Quality Standards Program</h3>
+                  <h2 className="mt-1 text-lg sm:text-xl font-bold text-brand-primary">2026 Gold Rating — NAFC Quality Standards Program</h2>
                   <p className="mt-2 text-sm text-slate-700 leading-6">We are honored to be recognized with a Gold Rating from the National Association of Free &amp; Charitable Clinics (NAFC) Quality Standards Program — a reflection of our continued commitment to delivering safe, high-quality care to our community.</p>
                 </div>
               </div>

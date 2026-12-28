@@ -3,6 +3,7 @@
 
   const sharedDict = {
     en: {
+      skipToContent: 'Skip to content',
       navGetCare: 'Get Care',
       navPrograms: 'Programs',
       navAbout: 'About Us',
@@ -10,7 +11,7 @@
       navDonate: 'Donate',
       navHealthcareServices: 'Healthcare Services',
       navHousingHHH: 'Housing, Healthcare, and Hope (HHH)',
-      navCAHPB: 'Center for Advancement of Human Potential and Belonging (CAHPB)',
+      navCAHPB: 'Center to Advance Human Belonging (CAHB)',
       navOurMission: 'Our Mission',
       navOurImpact: 'Our Impact',
       navOurLeaders: 'Our Leaders',
@@ -43,6 +44,7 @@
       callWGMC: 'Call WGMC'
     },
     es: {
+      skipToContent: 'Saltar al contenido',
       navGetCare: 'Obtenga atención',
       navPrograms: 'Programas',
       navAbout: 'Sobre nosotros',
@@ -50,7 +52,7 @@
       navDonate: 'Donar',
       navHealthcareServices: 'Servicios de atención médica',
       navHousingHHH: 'Vivienda, atención médica y esperanza (HHH)',
-      navCAHPB: 'Centro para el Avance del Potencial Humano y la Pertenencia (CAHPB)',
+      navCAHPB: 'Centro para Promover la Pertenencia Humana (CAHB)',
       navOurMission: 'Nuestra misión',
       navOurImpact: 'Nuestro impacto',
       navOurLeaders: 'Nuestros líderes',
@@ -83,6 +85,7 @@
       callWGMC: 'Llamar a WGMC'
     },
     pl: {
+      skipToContent: 'Przejdź do treści',
       navGetCare: 'Uzyskaj opiekę',
       navPrograms: 'Programy',
       navAbout: 'O nas',
@@ -90,7 +93,7 @@
       navDonate: 'Przekaż darowiznę',
       navHealthcareServices: 'Usługi opieki zdrowotnej',
       navHousingHHH: 'Mieszkanie, opieka zdrowotna i nadzieja (HHH)',
-      navCAHPB: 'Centrum Rozwoju Potencjału Ludzkiego i Przynależności (CAHPB)',
+      navCAHPB: 'Centrum Rozwoju Przynależności Ludzkiej (CAHB)',
       navOurMission: 'Nasza misja',
       navOurImpact: 'Nasz wpływ',
       navOurLeaders: 'Nasi liderzy',
@@ -123,6 +126,7 @@
       callWGMC: 'Zadzwoń do WGMC'
     },
     ar: {
+      skipToContent: 'انتقل إلى المحتوى',
       navGetCare: 'الحصول على الرعاية',
       navPrograms: 'البرامج',
       navAbout: 'معلومات عنا',
@@ -130,7 +134,7 @@
       navDonate: 'التبرع',
       navHealthcareServices: 'خدمات الرعاية الصحية',
       navHousingHHH: 'الإسكان والرعاية الصحية والأمل (HHH)',
-      navCAHPB: 'مركز النهوض بالإمكانات البشرية والانتماء (CAHPB)',
+      navCAHPB: 'مركز تعزيز الانتماء الإنساني (CAHB)',
       navOurMission: 'مهمتنا',
       navOurImpact: 'تأثيرنا',
       navOurLeaders: 'قادتنا',
@@ -211,7 +215,23 @@
         dd.classList.toggle('open', willOpen);
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         panel?.classList.toggle('open', willOpen);
+        if (panel && willOpen) {
+          panel.style.marginLeft = '';
+          const box = panel.getBoundingClientRect();
+          const mid = (box.left + box.right) / 2;
+          const half = panel.offsetWidth / 2;
+          const max = document.documentElement.clientWidth - 8;
+          const shift = mid + half > max ? max - mid - half : mid - half < 8 ? 8 - mid + half : 0;
+          if (shift) panel.style.marginLeft = `${shift}px`;
+        }
       });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const current = dropdowns.find((dd) => dd.classList.contains('open'));
+      if (!current) return;
+      closeAll();
+      current.querySelector('.dropdown-toggle')?.focus();
     });
     document.addEventListener('click', (e) => {
       if (dropdowns.some((dd) => dd.contains(e.target))) return;
